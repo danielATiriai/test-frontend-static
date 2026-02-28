@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>test-frontend-static</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>test-frontend-static is running</h1>
+      <p class="subtitle">Static HTML/CSS/JS served by nginx</p>
+    </header>
+
+    <section class="status-card">
+      <div class="status-indicator" id="statusIndicator">
+        <span class="dot dot--green"></span>
+        <span id="statusText">Page loaded successfully</span>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h2>Backend API Test</h2>
+      <p class="api-url-label">
+        API URL: <code id="apiUrlDisplay">loading...</code>
+      </p>
+      <button class="btn" id="fetchBtn">Fetch /api/items</button>
+      <div class="response-box" id="responseBox">
+        <p class="placeholder">Press the button to fetch from the backend.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Docker builder type: <strong>nginx (static)</strong> &mdash; no Node.js, no build step</p>
+    </footer>
+  </div>
+
+  <!--
+    API_URL can be injected at container startup via an entrypoint script
+    that replaces __API_URL__ in this file, or configured here directly.
+    Default falls back to window.location.origin for same-origin deployments.
+  -->
+  <script>
+    window.API_URL = "__API_URL__" !== "__API_URL__"
+      ? "__API_URL__"
+      : window.location.origin;
+  </script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
